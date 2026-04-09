@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карта сайта — FL Bureau</title>
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .sitemap-page { padding: 140px var(--gutter) 100px; max-width: 800px; margin: 0 auto; }
+    .sitemap-page h1 { margin-bottom: 60px; }
+    .sitemap-section { margin-bottom: 48px; }
+    .sitemap-section__title {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--c-accent); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .sitemap-section__title::before { content: ''; display: block; width: 24px; height: 1px; background: var(--c-accent); }
+    .sitemap-list { display: flex; flex-direction: column; gap: 0; }
+    .sitemap-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(28,26,24,0.07);
+      font-family: var(--f-serif);
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--c-ink);
+      transition: color var(--t-fast), padding-left var(--t-fast);
+    }
+    .sitemap-link:hover { color: var(--c-accent); padding-left: 8px; }
+    .sitemap-link__url {
+      font-family: var(--f-sans);
+      font-size: 0.75rem;
+      color: var(--c-ink-light);
+      letter-spacing: 0.05em;
+    }
+    .sitemap-sub {
+      padding-left: 24px;
+      border-left: 1px solid rgba(28,26,24,0.1);
+      margin-left: 0;
+      margin-top: 0;
+    }
+    .sitemap-sub .sitemap-link { font-size: 1rem; }
+  </style>
+</head>
+<body>
+<div id="loader"><div class="loader-logo" aria-hidden="true"><span>F</span><span>L</span><span> </span><span>B</span><span>u</span><span>r</span><span>e</span><span>a</span><span>u</span></div></div>
+<div class="cursor"></div><div class="cursor-ring"></div>
+
+<header class="header" id="header">
+  <a href="index.html" class="header__logo">FL Bureau</a>
+  <div class="header__right">
+    <button class="header__burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="nav-overlay">
+  <div class="nav-overlay__inner">
+    <ul class="nav-overlay__list">
+      <li><a href="portfolio.html">Портфолио</a></li>
+      <li><a href="about.html">О бюро</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="journal.html">Журнал</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+<nav class="breadcrumbs">
+  <a href="index.html">Главная</a>
+  <span class="sep">›</span>
+  <span>Карта сайта</span>
+</nav>
+
+<div class="sitemap-page">
+  <h1 class="t-h2 line-reveal"><span class="line-reveal__inner">Карта сайта</span></h1>
+
+  <div class="sitemap-section" data-stagger>
+    <div class="sitemap-section__title">Основные разделы</div>
+    <div class="sitemap-list">
+      <a href="index.html" class="sitemap-link">
+        <span>Главная</span>
+        <span class="sitemap-link__url">/</span>
+      </a>
+      <a href="portfolio.html" class="sitemap-link">
+        <span>Портфолио</span>
+        <span class="sitemap-link__url">/portfolio</span>
+      </a>
+      <div class="sitemap-sub">
+        <a href="project.html" class="sitemap-link">
+          <span>Карточка проекта</span>
+          <span class="sitemap-link__url">/portfolio/[slug]</span>
+        </a>
+      </div>
+      <a href="about.html" class="sitemap-link">
+        <span>О бюро</span>
+        <span class="sitemap-link__url">/about</span>
+      </a>
+      <a href="services.html" class="sitemap-link">
+        <span>Услуги</span>
+        <span class="sitemap-link__url">/services</span>
+      </a>
+      <a href="journal.html" class="sitemap-link">
+        <span>Журнал</span>
+        <span class="sitemap-link__url">/journal</span>
+      </a>
+      <div class="sitemap-sub">
+        <a href="article.html" class="sitemap-link">
+          <span>Статья</span>
+          <span class="sitemap-link__url">/journal/[slug]</span>
+        </a>
+      </div>
+      <a href="contacts.html" class="sitemap-link">
+        <span>Контакты</span>
+        <span class="sitemap-link__url">/contacts</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="sitemap-section" data-stagger>
+    <div class="sitemap-section__title">Технические страницы</div>
+    <div class="sitemap-list">
+      <a href="sitemap.html" class="sitemap-link">
+        <span>Карта сайта</span>
+        <span class="sitemap-link__url">/sitemap</span>
+      </a>
+      <a href="privacy.html" class="sitemap-link">
+        <span>Политика конфиденциальности</span>
+        <span class="sitemap-link__url">/privacy</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer__grid">
+    <div><div class="footer__logo">FL<br>Bureau</div></div>
+    <div>
+      <div class="footer__nav-title">Разделы</div>
+      <ul class="footer__nav-list">
+        <li><a href="portfolio.html">Портфолио</a></li>
+        <li><a href="about.html">О бюро</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="journal.html">Журнал</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__nav-title">Контакты</div>
+      <div class="footer__contact">
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a href="mailto:hello@fl-bureau.ru">hello@fl-bureau.ru</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__copy">© 2016–<span data-year></span> FL Bureau.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

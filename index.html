@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FL Bureau — Дизайн интерьеров и архитектура</title>
+  <meta name="description" content="Дизайн-бюро интерьеров и архитектуры. Создаём пространства, которые живут.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-logo" aria-hidden="true">
+    <span>F</span><span>L</span><span> </span><span>B</span><span>u</span><span>r</span><span>e</span><span>a</span><span>u</span>
+  </div>
+</div>
+
+<!-- Custom cursor -->
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<!-- Header -->
+<header class="header dark" id="header">
+  <a href="index.html" class="header__logo">FL Bureau</a>
+  <div class="header__right">
+    <div class="header__socials">
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 5L2 12.5l7 1M21 5l-5 15-7-6.5M21 5L9 13.5m0 0V19l3.5-3"/></svg>
+      </a>
+      <a href="#" aria-label="Pinterest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.23-5.2 1.23-5.2s-.31-.63-.31-1.56c0-1.47.85-2.56 1.91-2.56.9 0 1.34.68 1.34 1.49 0 .91-.58 2.27-.88 3.53-.25 1.05.52 1.91 1.55 1.91 1.86 0 3.29-1.96 3.29-4.79 0-2.5-1.8-4.25-4.37-4.25-2.98 0-4.72 2.23-4.72 4.54 0 .9.35 1.86.78 2.39.09.1.1.19.07.29-.08.33-.26 1.05-.29 1.2-.05.19-.16.23-.38.14C6.83 15.3 6 13.36 6 11.8c0-3.16 2.3-6.06 6.63-6.06 3.48 0 6.19 2.48 6.19 5.79 0 3.46-2.18 6.24-5.2 6.24-1.02 0-1.97-.53-2.3-1.15l-.62 2.33c-.23.86-.83 1.94-1.23 2.6.93.29 1.92.44 2.93.44 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+      </a>
+    </div>
+    <button class="header__burger" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Nav overlay -->
+<nav class="nav-overlay" role="dialog" aria-label="Главное меню">
+  <div class="nav-overlay__inner">
+    <ul class="nav-overlay__list">
+      <li><a href="portfolio.html">Портфолио</a></li>
+      <li><a href="about.html">О бюро</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="journal.html">Журнал</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+    <div class="nav-overlay__socials">
+      <a href="#">Instagram</a>
+      <a href="#">Telegram</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero__video-wrap">
+    <video class="hero__video" autoplay muted loop playsinline poster="images/hero-poster.jpg" data-parallax="0.25">
+      <source src="images/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero__overlay"></div>
+  </div>
+  <div class="hero__content container">
+    <div class="hero__label section-label" style="color:rgba(255,255,255,0.5);">
+      <span style="background:rgba(255,255,255,0.3);"></span>
+      Дизайн-бюро интерьеров
+    </div>
+    <h1 class="hero__title t-display">
+      <span class="line-reveal"><span class="line-reveal__inner">Пространство</span></span>
+      <span class="line-reveal"><span class="line-reveal__inner"><em class="t-accent">как</em> язык</span></span>
+    </h1>
+    <p class="hero__sub t-body-large" data-reveal>
+      Создаём интерьеры, которые рассказывают историю —<br>
+      вашу историю.
+    </p>
+    <div class="hero__cta" data-reveal>
+      <a href="portfolio.html" class="btn btn--outline-light">
+        <span>Смотреть работы</span>
+        <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+      <a href="contacts.html" class="btn-text" style="color:rgba(255,255,255,0.7);">
+        Обсудить проект
+        <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero__scroll">
+    <div class="hero__scroll-line"></div>
+    <span class="hero__scroll-text">Прокрутить</span>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+  <div class="marquee">
+    <div class="marquee__track">
+      <span class="marquee__item">Интерьер<span class="sep">✦</span></span>
+      <span class="marquee__item">Архитектура<span class="sep">✦</span></span>
+      <span class="marquee__item">Концепция<span class="sep">✦</span></span>
+      <span class="marquee__item">Надзор<span class="sep">✦</span></span>
+      <span class="marquee__item">Дизайн<span class="sep">✦</span></span>
+      <span class="marquee__item">Интерьер<span class="sep">✦</span></span>
+      <span class="marquee__item">Архитектура<span class="sep">✦</span></span>
+      <span class="marquee__item">Концепция<span class="sep">✦</span></span>
+      <span class="marquee__item">Надзор<span class="sep">✦</span></span>
+      <span class="marquee__item">Дизайн<span class="sep">✦</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- Principles -->
+<section class="section principles" id="principles">
+  <div class="container">
+    <div class="principles__top">
+      <div class="principles__left" data-reveal="left">
+        <span class="section-label">Наши принципы</span>
+        <h2 class="t-h2">Мы верим,<br>что форма<br><em class="t-accent">следует смыслу</em></h2>
+      </div>
+      <div class="principles__right" data-reveal="right">
+        <p class="t-body-large">
+          Каждый проект начинается с человека. Мы изучаем образ жизни, 
+          ценности и мечты наших клиентов, чтобы создать пространство, 
+          которое живёт вместе с вами — не просто красивое, но правильное.
+        </p>
+      </div>
+    </div>
+
+    <div class="principles__grid" data-stagger>
+      <div class="principle-card">
+        <div class="principle-card__num">01</div>
+        <h3 class="principle-card__title">Диалог</h3>
+        <p class="principle-card__text">
+          Слушаем до начала эскизов. Каждый проект — 
+          продолжение разговора между нами и клиентом.
+        </p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-card__num">02</div>
+        <h3 class="principle-card__title">Материальность</h3>
+        <p class="principle-card__text">
+          Выбираем натуральные материалы — те, что меняются со временем 
+          и становятся лучше, а не хуже.
+        </p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-card__num">03</div>
+        <h3 class="principle-card__title">Детали</h3>
+        <p class="principle-card__text">
+          Качество живёт в мелочах. Мы уделяем одинаковое внимание 
+          и генеральному плану, и выключателю.
+        </p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-card__num">04</div>
+        <h3 class="principle-card__title">Функция</h3>
+        <p class="principle-card__text">
+          Красота без удобства — декорация. Наши пространства 
+          работают так же хорошо, как выглядят.
+        </p>
+      </div>
+    </div>
+
+    <div class="principles__image-row" data-reveal>
+      <div class="principles__image principles__image--tall">
+        <img src="images/principles-1.jpg" alt="Интерьер студии" loading="lazy">
+      </div>
+      <div class="principles__image-col">
+        <div class="principles__image principles__image--wide">
+          <img src="images/principles-2.jpg" alt="Детали отделки" loading="lazy">
+        </div>
+        <div class="principles__quote">
+          <blockquote>
+            «Мы не просто проектируем комнаты — мы выстраиваем 
+            сценарии жизни»
+          </blockquote>
+          <cite>— Основатели FL Bureau</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="section--surface stats-section">
+  <div class="container">
+    <div class="counters-grid" data-stagger>
+      <div class="counter-item">
+        <div class="counter-num" data-counter="120" data-suffix="+">0+</div>
+        <div class="counter-label">Реализованных проектов</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-num" data-counter="8" data-suffix=" лет">0</div>
+        <div class="counter-label">На рынке</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-num" data-counter="15000" data-suffix=" м²">0</div>
+        <div class="counter-label">Спроектировано</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-num" data-counter="98" data-suffix="%">0</div>
+        <div class="counter-label">Довольных клиентов</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio Preview -->
+<section class="section portfolio-preview" id="portfolio-preview">
+  <div class="container">
+    <div class="portfolio-preview__head">
+      <div>
+        <span class="section-label">Портфолио</span>
+        <h2 class="t-h2" data-reveal>Избранные<br><em class="t-accent">работы</em></h2>
+      </div>
+      <a href="portfolio.html" class="btn-text" data-reveal="right">
+        Все проекты
+        <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+    </div>
+
+    <div class="portfolio-grid" data-stagger>
+      <a href="project.html" class="portfolio-card portfolio-card--large">
+        <div class="portfolio-card__image">
+          <img class="portfolio-card__img" src="images/project-1.jpg" alt="Penthouse на Патриарших">
+          <div class="portfolio-card__overlay">
+            <h3 class="portfolio-card__title">Penthouse на Патриарших</h3>
+            <div class="portfolio-card__meta"><span>320 м²</span><span>Москва</span></div>
+          </div>
+        </div>
+        <div class="portfolio-card__info">
+          <h3 class="portfolio-card__title">Penthouse на Патриарших</h3>
+          <div class="portfolio-card__meta"><span>320 м²</span><span>Москва</span></div>
+        </div>
+      </a>
+
+      <div class="portfolio-col">
+        <a href="project.html" class="portfolio-card">
+          <div class="portfolio-card__image">
+            <img class="portfolio-card__img" src="images/project-2.jpg" alt="Частный дом в Барвихе">
+            <div class="portfolio-card__overlay">
+              <h3 class="portfolio-card__title">Частный дом в Барвихе</h3>
+              <div class="portfolio-card__meta"><span>650 м²</span><span>Барвиха</span></div>
+            </div>
+          </div>
+          <div class="portfolio-card__info">
+            <h3 class="portfolio-card__title">Частный дом в Барвихе</h3>
+            <div class="portfolio-card__meta"><span>650 м²</span><span>Барвиха</span></div>
+          </div>
+        </a>
+
+        <a href="project.html" class="portfolio-card">
+          <div class="portfolio-card__image">
+            <div class="portfolio-card__private">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <p class="portfolio-card__private-text">Проект защищён<br>договором приватности</p>
+            </div>
+            <img class="portfolio-card__img" src="images/project-3.jpg" alt="Приватный проект" style="filter:blur(12px); transform:scale(1.1)">
+          </div>
+          <div class="portfolio-card__info">
+            <h3 class="portfolio-card__title">Частный проект</h3>
+            <div class="portfolio-card__meta"><span>480 м²</span><span>Санкт-Петербург</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="portfolio-preview__cta" data-reveal>
+      <a href="portfolio.html" class="btn btn--primary">
+        <span>Смотреть все проекты</span>
+        <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form -->
+<section class="section section--dark contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="section-label">Связаться</span>
+        <h2 class="t-h2" data-reveal style="color:var(--c-white);">
+          Расскажите<br>о вашем<br><em class="t-accent">проекте</em>
+        </h2>
+        <p class="t-body" style="color:rgba(255,255,255,0.5); margin-top:24px;" data-reveal>
+          Оставьте заявку — мы свяжемся в течение одного рабочего дня 
+          и обсудим все детали.
+        </p>
+        <div class="contact-info" data-stagger style="margin-top:48px;">
+          <a href="tel:+74951234567" class="contact-info__item">+7 (495) 123-45-67</a>
+          <a href="mailto:hello@fl-bureau.ru" class="contact-info__item">hello@fl-bureau.ru</a>
+        </div>
+      </div>
+
+      <div class="contact-right" data-reveal>
+        <form class="form-dark" data-form>
+          <div class="form-group">
+            <input type="text" id="name" name="name" class="form-field" required placeholder=" ">
+            <label for="name" class="form-label">Имя *</label>
+          </div>
+          <div class="form-group">
+            <input type="text" id="contact" name="contact" class="form-field" required placeholder=" ">
+            <label for="contact" class="form-label">Телефон или Email *</label>
+          </div>
+          <div class="form-group">
+            <textarea id="comment" name="comment" class="form-field" rows="4" placeholder=" "></textarea>
+            <label for="comment" class="form-label">Расскажите о проекте</label>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree" class="checkbox-label checkbox-label--dark">
+              Я ознакомлен и согласен передать персональные данные 
+              в соответствии с <a href="privacy.html">политикой конфиденциальности</a>
+            </label>
+          </div>
+          <button type="submit" class="btn btn--outline-light">
+            <span>Отправить заявку</span>
+            <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <div class="footer__logo">FL<br>Bureau</div>
+      <p class="footer__tagline">
+        Дизайн-бюро интерьеров<br>и архитектуры
+      </p>
+    </div>
+    <div>
+      <div class="footer__nav-title">Разделы</div>
+      <ul class="footer__nav-list">
+        <li><a href="portfolio.html">Портфолио</a></li>
+        <li><a href="about.html">О бюро</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="journal.html">Журнал</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__nav-title">Контакты</div>
+      <div class="footer__contact">
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a href="mailto:hello@fl-bureau.ru">hello@fl-bureau.ru</a>
+      </div>
+      <div style="margin-top:32px;">
+        <div class="footer__nav-title">Юридическое</div>
+        <ul class="footer__nav-list">
+          <li><a href="sitemap.html">Карта сайта</a></li>
+          <li><a href="privacy.html">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__copy">© 2016–<span data-year></span> FL Bureau. Все права защищены.</span>
+    <div class="footer__socials">
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 5L2 12.5l7 1M21 5l-5 15-7-6.5M21 5L9 13.5m0 0V19l3.5-3"/></svg>
+      </a>
+      <a href="#" aria-label="Pinterest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.23-5.2 1.23-5.2s-.31-.63-.31-1.56c0-1.47.85-2.56 1.91-2.56.9 0 1.34.68 1.34 1.49 0 .91-.58 2.27-.88 3.53-.25 1.05.52 1.91 1.55 1.91 1.86 0 3.29-1.96 3.29-4.79 0-2.5-1.8-4.25-4.37-4.25-2.98 0-4.72 2.23-4.72 4.54 0 .9.35 1.86.78 2.39.09.1.1.19.07.29-.08.33-.26 1.05-.29 1.2-.05.19-.16.23-.38.14C6.83 15.3 6 13.36 6 11.8c0-3.16 2.3-6.06 6.63-6.06 3.48 0 6.19 2.48 6.19 5.79 0 3.46-2.18 6.24-5.2 6.24-1.02 0-1.97-.53-2.3-1.15l-.62 2.33c-.23.86-.83 1.94-1.23 2.6.93.29 1.92.44 2.93.44 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <button class="lightbox__close" aria-label="Закрыть">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+  <img class="lightbox__img" src="" alt="">
+  <button class="lightbox__prev" aria-label="Назад">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+  <button class="lightbox__next" aria-label="Вперёд">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+  <div class="lightbox__counter"></div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

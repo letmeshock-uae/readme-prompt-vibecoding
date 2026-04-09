@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — FL Bureau</title>
+  <meta name="description" content="Свяжитесь с дизайн-бюро FL Bureau. Адрес, телефоны, email и форма обратной связи.">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .contacts-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100svh;
+    }
+
+    /* Left panel */
+    .contacts-left {
+      background: var(--c-bg-dark);
+      color: var(--c-white);
+      padding: 140px var(--gutter) 80px;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+    }
+    .contacts-left::before {
+      content: 'FL';
+      position: absolute; right: -20px; bottom: -60px;
+      font-family: var(--f-serif);
+      font-size: 40vw;
+      font-weight: 300;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .contacts-left__content { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
+    .contacts-left__title { color: var(--c-white); margin-bottom: 48px; }
+
+    .contacts-info { display: flex; flex-direction: column; gap: 40px; }
+    .contacts-info__block {}
+    .contacts-info__label {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 12px;
+    }
+    .contacts-info__value {
+      font-family: var(--f-serif);
+      font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+    }
+    .contacts-info__value a {
+      color: rgba(255,255,255,0.85);
+      transition: color var(--t-fast);
+      display: block;
+    }
+    .contacts-info__value a:hover { color: var(--c-accent); }
+
+    .contacts-hours {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .contacts-hours__row {
+      display: flex; justify-content: space-between;
+      font-size: 0.9rem; color: rgba(255,255,255,0.5);
+    }
+    .contacts-hours__day { }
+    .contacts-hours__time { color: rgba(255,255,255,0.8); }
+
+    .contacts-socials { margin-top: auto; padding-top: 60px; }
+    .contacts-socials__title {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 16px;
+    }
+    .contacts-socials__links { display: flex; gap: 16px; }
+    .contacts-socials__link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      transition: color var(--t-fast);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .contacts-socials__link:hover { color: var(--c-accent); border-color: var(--c-accent); }
+
+    /* Right panel — form */
+    .contacts-right {
+      background: var(--c-bg);
+      padding: 140px var(--gutter) 80px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .contacts-right__title { margin-bottom: 40px; }
+    .contacts-form { max-width: 480px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+
+    /* Map placeholder */
+    .contacts-map {
+      height: 360px;
+      background: var(--c-surface);
+      display: flex; align-items: center; justify-content: center;
+      border-top: 1px solid rgba(28,26,24,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .contacts-map__placeholder {
+      text-align: center;
+      color: var(--c-ink-light);
+    }
+    .contacts-map__placeholder svg { width: 40px; height: 40px; margin-bottom: 12px; }
+    .contacts-map__placeholder p { font-size: 0.85rem; }
+    .contacts-map__address {
+      position: absolute; left: 32px; bottom: 32px;
+      background: var(--c-white);
+      padding: 20px 24px;
+      box-shadow: 0 4px 24px rgba(28,26,24,0.12);
+    }
+    .contacts-map__address-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--c-accent); margin-bottom: 8px; }
+    .contacts-map__address-text { font-family: var(--f-serif); font-size: 1rem; color: var(--c-ink); line-height: 1.4; }
+
+    @media (max-width: 1024px) {
+      .contacts-layout { grid-template-columns: 1fr; }
+      .contacts-left { min-height: auto; padding: 120px var(--gutter) 60px; }
+      .contacts-left::before { display: none; }
+      .contacts-right { padding: 60px var(--gutter); }
+      .contacts-form { max-width: none; }
+      .contacts-socials { margin-top: 40px; padding-top: 40px; }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo" aria-hidden="true"><span>F</span><span>L</span><span> </span><span>B</span><span>u</span><span>r</span><span>e</span><span>a</span><span>u</span></div>
+</div>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<header class="header dark" id="header">
+  <a href="index.html" class="header__logo">FL Bureau</a>
+  <div class="header__right">
+    <div class="header__socials">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+    <button class="header__burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="nav-overlay">
+  <div class="nav-overlay__inner">
+    <ul class="nav-overlay__list">
+      <li><a href="portfolio.html">Портфолио</a></li>
+      <li><a href="about.html">О бюро</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="journal.html">Журнал</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+    <div class="nav-overlay__socials"><a href="#">Instagram</a><a href="#">Telegram</a><a href="#">Pinterest</a></div>
+  </div>
+</nav>
+
+<nav class="breadcrumbs" style="position:absolute;top:0;left:0;z-index:50;padding-top:80px;">
+  <a href="index.html" style="color:rgba(255,255,255,0.4);">Главная</a>
+  <span class="sep" style="color:rgba(255,255,255,0.2);">›</span>
+  <span style="color:rgba(255,255,255,0.4);">Контакты</span>
+</nav>
+
+<div class="contacts-layout">
+  <!-- Left -->
+  <div class="contacts-left">
+    <div class="contacts-left__content">
+      <span class="section-label" style="color:rgba(255,255,255,0.35);" data-reveal>Мы здесь</span>
+      <h1 class="t-h2 contacts-left__title line-reveal">
+        <span class="line-reveal__inner">Напишите нам</span>
+      </h1>
+
+      <div class="contacts-info" data-stagger>
+        <div class="contacts-info__block">
+          <div class="contacts-info__label">Телефоны</div>
+          <div class="contacts-info__value">
+            <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+            <a href="tel:+74951234568">+7 (495) 123-45-68</a>
+          </div>
+        </div>
+        <div class="contacts-info__block">
+          <div class="contacts-info__label">Email</div>
+          <div class="contacts-info__value">
+            <a href="mailto:hello@fl-bureau.ru">hello@fl-bureau.ru</a>
+          </div>
+        </div>
+        <div class="contacts-info__block">
+          <div class="contacts-info__label">Адрес студии</div>
+          <div class="contacts-info__value" style="font-size:1.1rem;">
+            Москва, ул. Чистопрудный бульвар, 12,<br>
+            4-й этаж, офис 401
+          </div>
+        </div>
+        <div class="contacts-info__block">
+          <div class="contacts-info__label">Часы работы</div>
+          <div class="contacts-hours">
+            <div class="contacts-hours__row">
+              <span class="contacts-hours__day">Пн–Пт</span>
+              <span class="contacts-hours__time">10:00 — 19:00</span>
+            </div>
+            <div class="contacts-hours__row">
+              <span class="contacts-hours__day">Суббота</span>
+              <span class="contacts-hours__time">по предварительной записи</span>
+            </div>
+            <div class="contacts-hours__row">
+              <span class="contacts-hours__day">Воскресенье</span>
+              <span class="contacts-hours__time">выходной</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contacts-socials">
+        <div class="contacts-socials__title">Соцсети</div>
+        <div class="contacts-socials__links">
+          <a href="#" class="contacts-socials__link">Instagram</a>
+          <a href="#" class="contacts-socials__link">Telegram</a>
+          <a href="#" class="contacts-socials__link">Pinterest</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: form -->
+  <div class="contacts-right">
+    <h2 class="t-h3 contacts-right__title" data-reveal>Оставить<br>заявку</h2>
+    <form class="contacts-form" data-form>
+      <div class="form-group">
+        <input type="text" id="c-name" name="name" class="form-field" required placeholder=" ">
+        <label for="c-name" class="form-label">Имя *</label>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="tel" id="c-phone" name="phone" class="form-field" placeholder=" ">
+          <label for="c-phone" class="form-label">Телефон</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="c-email" name="email" class="form-field" placeholder=" ">
+          <label for="c-email" class="form-label">Email</label>
+        </div>
+      </div>
+      <p style="font-size:0.7rem;color:var(--c-ink-light);margin:-12px 0 16px;letter-spacing:0.05em;">* Укажите телефон или email</p>
+      <div class="form-group">
+        <textarea id="c-comment" name="comment" class="form-field" rows="5" placeholder=" "></textarea>
+        <label for="c-comment" class="form-label">Расскажите о проекте</label>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="c-agree" name="agree" required>
+        <label for="c-agree" class="checkbox-label">
+          Я ознакомлен и согласен передать персональные данные 
+          в соответствии с <a href="privacy.html">политикой конфиденциальности</a>
+        </label>
+      </div>
+      <button type="submit" class="btn btn--primary">
+        <span>Отправить заявку</span>
+        <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <p style="font-size:0.75rem;color:var(--c-ink-light);margin-top:16px;line-height:1.6;">
+        Мы ответим в течение одного рабочего дня
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- Map -->
+<div class="contacts-map">
+  <div class="contacts-map__placeholder">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1"><circle cx="20" cy="18" r="8"/><path d="M20 8c-5.52 0-10 4.48-10 10 0 7.5 10 18 10 18s10-10.5 10-18c0-5.52-4.48-10-10-10z"/><circle cx="20" cy="18" r="3" fill="currentColor"/></svg>
+    <p>Карта студии<br><small>Чистопрудный бульвар, 12</small></p>
+  </div>
+  <div class="contacts-map__address">
+    <div class="contacts-map__address-label">FL Bureau</div>
+    <div class="contacts-map__address-text">Чистопрудный бульвар, 12<br>Москва, офис 401</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div><div class="footer__logo">FL<br>Bureau</div><p class="footer__tagline">Дизайн-бюро интерьеров<br>и архитектуры</p></div>
+    <div>
+      <div class="footer__nav-title">Разделы</div>
+      <ul class="footer__nav-list">
+        <li><a href="portfolio.html">Портфолио</a></li>
+        <li><a href="about.html">О бюро</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="journal.html">Журнал</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__nav-title">Контакты</div>
+      <div class="footer__contact">
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a href="mailto:hello@fl-bureau.ru">hello@fl-bureau.ru</a>
+      </div>
+      <div style="margin-top:32px;">
+        <div class="footer__nav-title">Юридическое</div>
+        <ul class="footer__nav-list">
+          <li><a href="sitemap.html">Карта сайта</a></li>
+          <li><a href="privacy.html">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__copy">© 2016–<span data-year></span> FL Bureau.</span>
+    <div class="footer__socials">
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуги — FL Bureau</title>
+  <meta name="description" content="Услуги дизайн-бюро FL Bureau: дизайн интерьера, архитектурное проектирование, авторский надзор и декорирование.">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .services-hero {
+      padding: 160px var(--gutter) 80px;
+      background: var(--c-bg);
+      position: relative;
+    }
+    .services-hero__inner { max-width: var(--grid); margin: 0 auto; }
+    .services-hero__grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end;
+    }
+    .services-hero__img { aspect-ratio: 4/3; overflow: hidden; }
+    .services-hero__img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .services-intro {
+      padding: clamp(60px, 8vw, 100px) var(--gutter);
+      border-bottom: 1px solid rgba(28,26,24,0.1);
+    }
+    .services-intro__inner { max-width: var(--grid); margin: 0 auto; }
+    .services-intro p {
+      max-width: 700px;
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+      color: var(--c-ink-mid);
+      line-height: 1.75;
+    }
+
+    /* Service accordion */
+    .services-list {
+      max-width: var(--grid); margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    .service-item {
+      border-bottom: 1px solid rgba(28,26,24,0.1);
+    }
+    .service-item__head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 40px 0;
+      cursor: pointer;
+      gap: 24px;
+    }
+    .service-item__num {
+      font-family: var(--f-serif);
+      font-size: 1rem;
+      color: var(--c-accent);
+      font-style: italic;
+      flex-shrink: 0;
+      width: 40px;
+    }
+    .service-item__title {
+      font-family: var(--f-serif);
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 300;
+      flex: 1;
+      transition: color var(--t-fast);
+    }
+    .service-item:hover .service-item__title { color: var(--c-accent); }
+    .service-item__icon {
+      width: 48px; height: 48px;
+      border: 1px solid rgba(28,26,24,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--t-med) var(--ease-out-expo);
+    }
+    .service-item__icon svg { transition: transform var(--t-med) var(--ease-out-expo); }
+    .service-item.open .service-item__icon {
+      background: var(--c-accent);
+      border-color: var(--c-accent);
+      color: white;
+    }
+    .service-item.open .service-item__icon svg { transform: rotate(45deg); }
+
+    .service-item__body {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.7s var(--ease-out-expo);
+    }
+    .service-item.open .service-item__body { max-height: 800px; }
+    .service-item__content {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 48px;
+    }
+    .service-item__desc { font-size: 1rem; color: var(--c-ink-mid); line-height: 1.75; }
+    .service-item__details {}
+    .service-item__details-title {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--c-ink-light); margin-bottom: 12px;
+    }
+    .service-item__checklist { display: flex; flex-direction: column; gap: 8px; }
+    .service-item__checklist li {
+      display: flex; align-items: baseline; gap: 10px;
+      font-size: 0.875rem; color: var(--c-ink-mid);
+    }
+    .service-item__checklist li::before {
+      content: '—'; color: var(--c-accent); flex-shrink: 0; font-size: 0.7rem;
+    }
+    .service-item__meta {}
+    .service-item__meta-row {
+      display: flex; justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(28,26,24,0.06);
+      font-size: 0.875rem;
+    }
+    .service-item__meta-label { color: var(--c-ink-light); }
+    .service-item__meta-value { color: var(--c-ink); font-weight: 400; }
+    .service-item__cta { margin-top: 20px; }
+
+    /* Process */
+    .process-section {
+      background: var(--c-bg-dark);
+      padding: clamp(80px, 10vw, 140px) var(--gutter);
+      color: var(--c-white);
+    }
+    .process-section__inner { max-width: var(--grid); margin: 0 auto; }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 0; margin-top: 60px;
+    }
+    .process-step {
+      padding: 32px 24px 32px 0;
+      border-left: 1px solid rgba(255,255,255,0.1);
+      padding-left: 24px;
+      position: relative;
+    }
+    .process-step::before {
+      content: '';
+      position: absolute; top: 36px; left: -5px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--c-accent);
+    }
+    .process-step__num {
+      font-family: var(--f-serif);
+      font-size: 0.85rem;
+      color: var(--c-accent);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .process-step__title {
+      font-family: var(--f-serif);
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--c-white);
+      margin-bottom: 12px;
+    }
+    .process-step__text {
+      font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.7;
+    }
+
+    /* FAQ */
+    .faq-section { padding: clamp(80px, 10vw, 120px) var(--gutter); }
+    .faq-section__inner { max-width: 800px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid rgba(28,26,24,0.1); }
+    .faq-trigger {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; padding: 28px 0;
+      text-align: left; cursor: pointer;
+      background: none; border: none;
+    }
+    .faq-q {
+      font-family: var(--f-serif);
+      font-size: clamp(1rem, 1.5vw, 1.3rem);
+      font-weight: 300;
+      color: var(--c-ink);
+      flex: 1; padding-right: 20px;
+    }
+    .faq-icon {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(28,26,24,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--t-fast);
+    }
+    .faq-icon svg { transition: transform var(--t-med) var(--ease-out-expo); }
+    .faq-item.open .faq-icon { background: var(--c-accent); border-color: var(--c-accent); color: white; }
+    .faq-item.open .faq-icon svg { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.6s var(--ease-out-expo); }
+    .faq-item.open .faq-answer { max-height: 400px; }
+    .faq-answer p { padding-bottom: 28px; color: var(--c-ink-mid); font-size: 0.95rem; line-height: 1.75; }
+
+    @media (max-width: 1200px) { .process-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1024px) { .service-item__content { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 768px) {
+      .services-hero__grid { grid-template-columns: 1fr; }
+      .service-item__content { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .process-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo" aria-hidden="true"><span>F</span><span>L</span><span> </span><span>B</span><span>u</span><span>r</span><span>e</span><span>a</span><span>u</span></div>
+</div>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<header class="header" id="header">
+  <a href="index.html" class="header__logo">FL Bureau</a>
+  <div class="header__right">
+    <div class="header__socials">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+    <button class="header__burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="nav-overlay">
+  <div class="nav-overlay__inner">
+    <ul class="nav-overlay__list">
+      <li><a href="portfolio.html">Портфолио</a></li>
+      <li><a href="about.html">О бюро</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="journal.html">Журнал</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+    <div class="nav-overlay__socials"><a href="#">Instagram</a><a href="#">Telegram</a><a href="#">Pinterest</a></div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="services-hero">
+  <div class="services-hero__inner">
+    <nav class="breadcrumbs" style="padding:0 0 40px;">
+      <a href="index.html">Главная</a>
+      <span class="sep">›</span>
+      <span>Услуги</span>
+    </nav>
+    <div class="services-hero__grid">
+      <div>
+        <span class="section-label" data-reveal>Что мы делаем</span>
+        <h1 class="t-h1 line-reveal"><span class="line-reveal__inner">Услуги</span></h1>
+        <h1 class="t-h1 line-reveal" style="transition-delay:0.1s;"><span class="line-reveal__inner"><em class="t-accent">бюро</em></span></h1>
+      </div>
+      <div class="services-hero__img" data-reveal="right">
+        <img src="images/services-hero.jpg" alt="Дизайн интерьера">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Intro -->
+<div class="services-intro">
+  <div class="services-intro__inner">
+    <p data-reveal>
+      Мы сопровождаем проект от первой встречи до финального ключа — 
+      или помогаем на отдельных этапах, если вам нужна частичная помощь. 
+      Выбирайте уровень участия, который подходит именно вам.
+    </p>
+  </div>
+</div>
+
+<!-- Services accordion -->
+<div style="padding:clamp(60px,8vw,100px) 0;">
+  <div class="services-list" data-stagger>
+
+    <!-- Service 1 -->
+    <div class="service-item open">
+      <div class="service-item__head" onclick="toggleService(this)">
+        <div class="service-item__num">01</div>
+        <h2 class="service-item__title">Дизайн интерьера</h2>
+        <div class="service-item__icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+      </div>
+      <div class="service-item__body">
+        <div class="service-item__content">
+          <div class="service-item__desc">
+            <p>Полный цикл разработки дизайна интерьера — от концепции до рабочей документации. Мы продумываем планировку, стиль, материалы, освещение и мебель, создавая целостное пространство.</p>
+            <p style="margin-top:16px;">Результат: пакет документации, который позволяет строителям и поставщикам точно воплотить задуманное.</p>
+          </div>
+          <div class="service-item__details">
+            <div class="service-item__details-title">Что входит</div>
+            <ul class="service-item__checklist">
+              <li>Анализ техзадания и брифинг</li>
+              <li>Концепция (стиль, настроение, колористика)</li>
+              <li>Планировочные решения</li>
+              <li>3D-визуализации</li>
+              <li>Рабочие чертежи</li>
+              <li>Спецификация материалов</li>
+              <li>Меблировочный план</li>
+              <li>Подбор освещения</li>
+            </ul>
+          </div>
+          <div class="service-item__meta">
+            <div class="service-item__details-title">Детали</div>
+            <div class="service-item__meta-row">
+              <span class="service-item__meta-label">Срок</span>
+              <span class="service-item__meta-value">3–6 месяцев</span>
+            </div>
+            <div class="service-item__meta-row">
+              <span class="service-item__meta-label">Стоимость</span>
+              <span class="service-item__meta-value">от 3 500 ₽/м²</span>
+            </div>
+            <div class="service-item__meta-row">
+              <span class="service-item__meta-label">Площадь</span>
+              <span class="service-item__meta-value">от 50 м²</span>
+            </div>
+            <div class="service-item__cta">
+              <a href="contacts.html" class="btn btn--primary" style="width:100%;justify-content:center;">
+                <span>Обсудить проект</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="service-item">
+      <div class="service-item__head" onclick="toggleService(this)">
+        <div class="service-item__num">02</div>
+        <h2 class="service-item__title">Архитектурное проектирование</h2>
+        <div class="service-item__icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+      </div>
+      <div class="service-item__body">
+        <div class="service-item__content">
+          <div class="service-item__desc">
+            <p>Разработка архитектурной концепции и проектной документации для нового строительства или реконструкции. Работаем с загородными домами, апартаментами, коммерческими объектами.</p>
+          </div>
+          <div class="service-item__details">
+            <div class="service-item__details-title">Что входит</div>
+            <ul class="service-item__checklist">
+              <li>Архитектурная концепция</li>
+              <li>Фасадные решения</li>
+              <li>Генплан и благоустройство</li>
+              <li>Рабочий проект</li>
+              <li>Авторский надзор за строительством</li>
+            </ul>
+          </div>
+          <div class="service-item__meta">
+            <div class="service-item__details-title">Детали</div>
+            <div class="service-item__meta-row">
+              <span class="service-item__meta-label">Срок</span>
+              <span class="service-item__meta-value">4–12 месяцев</span>
+            </div>
+            <div class="service-item__meta-row">
+              <span class="service-item__meta-label">Стоимость</span>
+              <span class="service-item__meta-value">от 2 500 ₽/м²</span>
+            </div>
+            <div class="service-item__cta">
+              <a href="contacts.html" class="btn btn--primary" style="width:100%;justify-content:center;">
+                <span>Обсудить проект</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="service-item">
+      <div class="service-item__head" onclick="toggleService(this)">
+        <div class="service-item__num">03</div>
+        <h2 class="service-item__title">Авторский надзор</h2>
+        <div class="service-item__icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+      </div>
+      <div class="service-item__body">
+        <div class="service-item__content">
+          <div class="service-item__desc">
+            <p>Сопровождение строительства и ремонта: визиты на объект, контроль соответствия проекту, оперативное решение технических вопросов. Гарантируем, что задуманное будет реализовано именно так.</p>
+          </div>
+          <div class="service-item__details">
+            <div class="service-item__details-title">Что входит</div>
+            <ul class="service-item__checklist">
+              <li>Регулярные визиты на объект</li>
+              <li>Контроль материалов и отделки</li>
+              <li>Согласование отступлений от проекта</li>
+              <li>Подбор подрядчиков</li>
+              <li>Финальная приёмка объекта</li>
+            </ul>
+          </div>
+          <div class="service-item__meta">
+            <div class="service-item__details-title">Детали</div>
+            <div class="service-item__meta-row">
+              <span class="service-item__meta-label">Срок</span>
+              <span class="service-item__meta-value">на время строительства</span>
+            </div>
+            <div class="service-item__meta-row">
+              <span class="service-item__meta-label">Стоимость</span>
+              <span class="service-item__meta-value">от 80 000 ₽/мес.</span>
+            </div>
+            <div class="service-item__cta">
+              <a href="contacts.html" class="btn btn--primary" style="width:100%;justify-content:center;">
+                <span>Узнать стоимость</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 4 -->
+    <div class="service-item">
+      <div class="service-item__head" onclick="toggleService(this)">
+        <div class="service-item__num">04</div>
+        <h2 class="service-item__title">Декорирование и комплектация</h2>
+        <div class="service-item__icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+      </div>
+      <div class="service-item__body">
+        <div class="service-item__content">
+          <div class="service-item__desc">
+            <p>Подбор и закупка мебели, текстиля, декора и предметов искусства. Работаем с ведущими европейскими и российскими производителями, обеспечиваем оптимальные условия поставки.</p>
+          </div>
+          <div class="service-item__details">
+            <div class="service-item__details-title">Что входит</div>
+            <ul class="service-item__checklist">
+              <li>Шоппинг-тур с клиентом</li>
+              <li>Подбор мебели и освещения</li>
+              <li>Текстиль и ковры</li>
+              <li>Предметы искусства и декор</li>
+              <li>Стилизация и финальная расстановка</li>
+            </ul>
+          </div>
+          <div class="service-item__meta">
+            <div class="service-item__details-title">Детали</div>
+            <div class="service-item__meta-row">
+              <span class="service-item__meta-label">Срок</span>
+              <span class="service-item__meta-value">2–4 месяца</span>
+            </div>
+            <div class="service-item__meta-row">
+              <span class="service-item__meta-label">Стоимость</span>
+              <span class="service-item__meta-value">% от бюджета</span>
+            </div>
+            <div class="service-item__cta">
+              <a href="contacts.html" class="btn btn--primary" style="width:100%;justify-content:center;">
+                <span>Обсудить</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Process -->
+<section class="process-section">
+  <div class="process-section__inner">
+    <span class="section-label" style="color:rgba(255,255,255,0.4);" data-reveal>Как мы работаем</span>
+    <h2 class="t-h2" style="color:var(--c-white);margin-bottom:0;" data-reveal>Наш процесс</h2>
+    <div class="process-grid" data-stagger>
+      <div class="process-step">
+        <div class="process-step__num">01</div>
+        <div class="process-step__title">Первая встреча</div>
+        <p class="process-step__text">Знакомимся, изучаем задачу, обсуждаем бюджет и сроки. Бесплатно.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step__num">02</div>
+        <div class="process-step__title">Бриф и ТЗ</div>
+        <p class="process-step__text">Фиксируем все пожелания, измеряем помещение, заключаем договор.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step__num">03</div>
+        <div class="process-step__title">Концепция</div>
+        <p class="process-step__text">Разрабатываем планировку, стиль и настроение. Три варианта на выбор.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step__num">04</div>
+        <div class="process-step__title">Рабочая документация</div>
+        <p class="process-step__text">Чертежи, спецификации, визуализации — всё для строителей и поставщиков.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step__num">05</div>
+        <div class="process-step__title">Реализация</div>
+        <p class="process-step__text">Контролируем строительство, закупаем мебель, принимаем объект.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-section__inner">
+    <span class="section-label" data-reveal>Часто спрашивают</span>
+    <h2 class="t-h2" style="margin-bottom:48px;" data-reveal>Вопросы<br>и ответы</h2>
+    <div data-stagger>
+      <div class="faq-item open">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-q">Сколько стоит дизайн-проект?</span>
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Стоимость зависит от площади, сложности и состава проекта. Ориентировочно — от 3 500 ₽/м² за полный дизайн-проект. На консультации мы составим точную смету под вашу задачу.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-q">Как долго длится разработка проекта?</span>
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Для квартиры 100–150 м² обычно 3–4 месяца. Загородный дом — 5–8 месяцев. На сроки влияет скорость согласований с клиентом и сложность планировочного решения.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-q">Работаете ли вы без авторского надзора?</span>
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Да. Мы предоставляем полный пакет рабочей документации, с которым вы можете работать с любым подрядчиком самостоятельно. Хотя мы рекомендуем хотя бы минимальный надзор — это существенно снижает риски ошибок при реализации.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-q">Можно ли обратиться только за консультацией?</span>
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Да, мы проводим платные консультации по 5 000 ₽/час. Часть клиентов начинает с консультации, а потом принимает решение о полноценном проекте.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section--dark">
+  <div class="container" style="text-align:center;">
+    <h2 class="t-h2" style="color:var(--c-white);margin-bottom:24px;" data-reveal>
+      Готовы начать<br><em class="t-accent">ваш проект?</em>
+    </h2>
+    <p style="color:rgba(255,255,255,0.5);margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto;" data-reveal>
+      Оставьте заявку — первая встреча бесплатна
+    </p>
+    <a href="contacts.html" class="btn btn--outline-light" data-reveal>
+      <span>Оставить заявку</span>
+      <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div><div class="footer__logo">FL<br>Bureau</div><p class="footer__tagline">Дизайн-бюро интерьеров<br>и архитектуры</p></div>
+    <div>
+      <div class="footer__nav-title">Разделы</div>
+      <ul class="footer__nav-list">
+        <li><a href="portfolio.html">Портфолио</a></li>
+        <li><a href="about.html">О бюро</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="journal.html">Журнал</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__nav-title">Контакты</div>
+      <div class="footer__contact">
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a href="mailto:hello@fl-bureau.ru">hello@fl-bureau.ru</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__copy">© 2016–<span data-year></span> FL Bureau.</span>
+    <div class="footer__socials">
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  function toggleService(btn) {
+    const item = btn.closest('.service-item');
+    item.classList.toggle('open');
+  }
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+</script>
+</body>
+</html>

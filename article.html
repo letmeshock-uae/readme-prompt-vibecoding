@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Почему натуральные материалы выигрывают у синтетики — FL Bureau</title>
+  <meta name="description" content="Камень, дерево, текстиль — мы всё больше возвращаемся к первозданным материалам. Разбираем без фанатизма.">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .article-hero {
+      padding: 140px var(--gutter) 0;
+      max-width: var(--grid); margin: 0 auto;
+    }
+    .article-meta {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .article-meta__cat {
+      background: var(--c-accent); color: white;
+      padding: 4px 14px;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .article-meta__date { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-ink-light); }
+    .article-meta__time { font-size: 0.75rem; color: var(--c-ink-light); }
+    .article-meta__sep { color: var(--c-ink-light); }
+
+    .article-title {
+      font-family: var(--f-serif);
+      font-size: clamp(2rem, 4vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      max-width: 900px;
+    }
+    .article-subtitle {
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      color: var(--c-ink-mid);
+      line-height: 1.7;
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+    .article-author {
+      display: flex; align-items: center; gap: 16px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(28,26,24,0.1);
+    }
+    .article-author__photo {
+      width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    }
+    .article-author__photo img { width: 100%; height: 100%; object-fit: cover; }
+    .article-author__name { font-weight: 400; font-size: 0.95rem; }
+    .article-author__role { font-size: 0.75rem; color: var(--c-ink-light); }
+
+    /* Article image */
+    .article-cover {
+      width: 100%;
+      max-width: var(--grid); margin: 0 auto;
+      aspect-ratio: 16/7;
+      overflow: hidden;
+    }
+    .article-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Article layout */
+    .article-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 80px;
+      max-width: var(--grid); margin: 0 auto;
+      padding: 60px var(--gutter) 80px;
+    }
+
+    /* Article body */
+    .article-body { min-width: 0; }
+    .article-body h2 {
+      font-family: var(--f-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 300;
+      margin: 48px 0 20px;
+      line-height: 1.2;
+    }
+    .article-body h3 {
+      font-family: var(--f-serif);
+      font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+      font-weight: 400;
+      margin: 36px 0 16px;
+    }
+    .article-body p {
+      font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+      color: var(--c-ink-mid);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .article-body .lead {
+      font-family: var(--f-serif);
+      font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+      font-weight: 300;
+      color: var(--c-ink);
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--c-accent);
+      padding: 4px 0 4px 28px;
+      margin: 36px 0;
+    }
+    .article-body blockquote p {
+      font-family: var(--f-serif);
+      font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+      color: var(--c-ink);
+      font-style: italic;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .article-img {
+      margin: 40px -40px;
+      aspect-ratio: 16/9; overflow: hidden;
+    }
+    .article-img img { width: 100%; height: 100%; object-fit: cover; }
+    .article-img--caption {
+      font-size: 0.75rem;
+      color: var(--c-ink-light);
+      letter-spacing: 0.05em;
+      margin-top: 10px;
+    }
+    .article-img--half {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin: 40px -40px;
+    }
+    .article-img--half .article-img { margin: 0; }
+
+    /* Article sidebar */
+    .article-sidebar { min-width: 0; }
+    .sidebar-sticky { position: sticky; top: 100px; }
+    .sidebar-toc { margin-bottom: 48px; }
+    .sidebar-toc__title { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-ink-light); margin-bottom: 16px; }
+    .sidebar-toc__list { display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-toc__link {
+      font-size: 0.85rem; color: var(--c-ink-mid);
+      transition: color var(--t-fast);
+      display: flex; align-items: baseline; gap: 8px;
+    }
+    .sidebar-toc__link::before { content: '—'; color: var(--c-surface); font-size: 0.7rem; }
+    .sidebar-toc__link:hover, .sidebar-toc__link.active { color: var(--c-accent); }
+    .sidebar-toc__link.active::before { color: var(--c-accent); }
+
+    .sidebar-share__title { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-ink-light); margin-bottom: 16px; }
+    .sidebar-share__links { display: flex; gap: 12px; }
+    .sidebar-share__link {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(28,26,24,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-ink-mid);
+      font-size: 0.7rem;
+      transition: all var(--t-fast);
+    }
+    .sidebar-share__link:hover { background: var(--c-ink); color: var(--c-white); border-color: var(--c-ink); }
+
+    /* Article footer */
+    .article-footer {
+      max-width: var(--grid); margin: 0 auto;
+      padding: 0 var(--gutter) 80px;
+    }
+    .article-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 60px; }
+    .article-tag {
+      padding: 6px 16px;
+      border: 1px solid rgba(28,26,24,0.15);
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--c-ink-mid);
+      transition: all var(--t-fast);
+    }
+    .article-tag:hover { background: var(--c-ink); color: var(--c-white); border-color: var(--c-ink); }
+
+    /* Related */
+    .related-articles { background: var(--c-surface); padding: clamp(60px, 8vw, 100px) var(--gutter); }
+    .related-articles__inner { max-width: var(--grid); margin: 0 auto; }
+    .related-articles__title { margin-bottom: 40px; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+
+    /* Video embed */
+    .article-video {
+      margin: 40px -40px;
+      aspect-ratio: 16/9;
+      background: var(--c-bg-dark);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .article-video iframe { width: 100%; height: 100%; border: none; }
+
+    @media (max-width: 1024px) {
+      .article-layout { grid-template-columns: 1fr; gap: 0; }
+      .article-sidebar { display: none; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .related-grid { grid-template-columns: 1fr; }
+      .article-img { margin: 24px 0; }
+      .article-img--half { margin: 24px 0; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo" aria-hidden="true"><span>F</span><span>L</span><span> </span><span>B</span><span>u</span><span>r</span><span>e</span><span>a</span><span>u</span></div>
+</div>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<header class="header" id="header">
+  <a href="index.html" class="header__logo">FL Bureau</a>
+  <div class="header__right">
+    <div class="header__socials">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+    <button class="header__burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="nav-overlay">
+  <div class="nav-overlay__inner">
+    <ul class="nav-overlay__list">
+      <li><a href="portfolio.html">Портфолио</a></li>
+      <li><a href="about.html">О бюро</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="journal.html">Журнал</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+    <div class="nav-overlay__socials"><a href="#">Instagram</a><a href="#">Telegram</a><a href="#">Pinterest</a></div>
+  </div>
+</nav>
+
+<nav class="breadcrumbs">
+  <a href="index.html">Главная</a>
+  <span class="sep">›</span>
+  <a href="journal.html">Журнал</a>
+  <span class="sep">›</span>
+  <span>Натуральные материалы</span>
+</nav>
+
+<!-- Article header -->
+<div class="article-hero">
+  <div class="article-meta" data-reveal>
+    <span class="article-meta__cat">Материалы</span>
+    <span class="article-meta__date">28 марта 2026</span>
+    <span class="article-meta__sep">·</span>
+    <span class="article-meta__time">8 мин. чтения</span>
+  </div>
+  <h1 class="article-title line-reveal"><span class="line-reveal__inner">Почему натуральные материалы выигрывают у синтетики — и когда наоборот</span></h1>
+  <p class="article-subtitle" data-reveal>
+    Камень, дерево, текстиль — мы всё больше возвращаемся к первозданным материалам. 
+    Но есть ситуации, где современные технологии дают то, что природа не может.
+  </p>
+  <div class="article-author" data-reveal>
+    <div class="article-author__photo"><img src="images/team-1.jpg" alt="Анна Светлова"></div>
+    <div>
+      <div class="article-author__name">Анна Светлова</div>
+      <div class="article-author__role">Главный дизайнер FL Bureau</div>
+    </div>
+  </div>
+</div>
+
+<!-- Cover image -->
+<div class="article-cover" data-reveal>
+  <img src="images/article-1.jpg" alt="Натуральные материалы в интерьере">
+</div>
+
+<!-- Article content + sidebar -->
+<div class="article-layout">
+  <article class="article-body">
+    <p class="lead" data-reveal>
+      Когда мы говорим о «натуральных материалах», мы обычно имеем в виду камень, дерево, хлопок, лён, кожу, шерсть. Всё то, что существовало до промышленной революции. И в последние десять лет интерес к ним только растёт.
+    </p>
+
+    <h2 id="why" data-reveal>Почему натуральное снова в моде</h2>
+    <p data-reveal>Это не просто ностальгия. За возвращением к природным материалам стоят вполне рациональные причины: усталость от пластика, осознанное потребление, желание иметь дома вещи, которые не стареют за три года.</p>
+    <p data-reveal>Натуральный дуб становится красивее с годами. Мрамор нарабатывает патину. Льняная обивка приобретает характер. Это совсем другая логика, чем у синтетики — которая деградирует линейно и предсказуемо.</p>
+
+    <blockquote data-reveal>
+      <p>«Хороший материал — это тот, что через двадцать лет выглядит не хуже, а лучше»</p>
+    </blockquote>
+
+    <div class="article-img" data-reveal>
+      <img src="images/article-1.jpg" alt="Натуральный дуб в интерьере">
+      <div class="article-img--caption">Пол из натурального дуба. Проект «Penthouse на Патриарших», 2023</div>
+    </div>
+
+    <h2 id="advantages" data-reveal>Преимущества натуральных материалов</h2>
+    <p data-reveal>Начнём с очевидного: они красивее. Природная структура дерева, рисунок камня, неравномерность льна — всё это создаёт глубину и интерес, которые невозможно полностью воспроизвести искусственно.</p>
+    <p data-reveal>Второй аргумент — тактильность. Натуральный материал по-другому ощущается. Холодный мрамор, тёплое дерево, мягкая шерсть — они взаимодействуют с телом иначе, чем синтетика. И это влияет на то, как мы чувствуем себя в пространстве.</p>
+    <p data-reveal>Третье — экология. Не абсолютная, конечно — добыча камня тоже имеет последствия. Но в целом натуральные материалы разлагаются, не выделяют токсинов, и их производство менее энергоёмко.</p>
+
+    <div class="article-img--half" data-reveal>
+      <div class="article-img">
+        <img src="images/project-2.jpg" alt="Мрамор">
+      </div>
+      <div class="article-img">
+        <img src="images/project-4.jpg" alt="Дерево">
+      </div>
+    </div>
+
+    <h2 id="when-synthetic" data-reveal>Когда синтетика выигрывает</h2>
+    <p data-reveal>Честный разговор о материалах невозможен без признания: синтетика решает реальные задачи, которые природа решить не может.</p>
+    <p data-reveal>Влажные зоны — ванная, кухня. Натуральный паркет в ванной — это красиво, но рискованно. Современные керамогранитные плиты с имитацией дерева дают визуальный эффект без потерь в долговечности.</p>
+    <p data-reveal>Обивка с детьми и домашними животными. Мы любим лён, но лён и красное вино — плохая комбинация. Технические ткани типа рогожки или шенилла с защитным покрытием — практичное решение.</p>
+
+    <h2 id="combination" data-reveal>Как сочетать</h2>
+    <p data-reveal>Лучший подход — не выбирать между «только натуральным» и «только синтетикой», а понять логику каждого пространства. Там, где мало нагрузки — природные материалы в полную силу. Там, где нагрузка высокая — осознанная синтетика.</p>
+    <p data-reveal>В нашей практике типичная квартира сочетает обе: натуральный паркет в гостиной и спальне, керамогранит в кухне и ванной; льняной диван в кабинете, практичная обивка в детской.</p>
+
+    <!-- Optional video -->
+    <div class="article-video" data-reveal style="margin:40px -40px;">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-family:var(--f-serif);font-size:1.2rem;font-style:italic;">
+        Видеоплеер (YouTube / Vimeo)
+      </div>
+    </div>
+
+    <h2 id="conclusion" data-reveal>Итог</h2>
+    <p data-reveal>Материальность — это не идеология. Это инструмент. Натуральные материалы дают красоту, тактильность и долгосрочную ценность. Синтетика — практичность там, где натуральное не справляется. Хороший дизайн знает, где применить каждый.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <div class="sidebar-sticky">
+      <nav class="sidebar-toc">
+        <div class="sidebar-toc__title">Содержание</div>
+        <ul class="sidebar-toc__list">
+          <li><a class="sidebar-toc__link active" href="#why">Почему натуральное снова в моде</a></li>
+          <li><a class="sidebar-toc__link" href="#advantages">Преимущества</a></li>
+          <li><a class="sidebar-toc__link" href="#when-synthetic">Когда синтетика выигрывает</a></li>
+          <li><a class="sidebar-toc__link" href="#combination">Как сочетать</a></li>
+          <li><a class="sidebar-toc__link" href="#conclusion">Итог</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-share">
+        <div class="sidebar-share__title">Поделиться</div>
+        <div class="sidebar-share__links">
+          <a href="#" class="sidebar-share__link" aria-label="Telegram">TG</a>
+          <a href="#" class="sidebar-share__link" aria-label="VK">VK</a>
+          <a href="#" class="sidebar-share__link" aria-label="Скопировать ссылку">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8 6l-4 4m4-4l-2-2a3 3 0 1 1 4.24 4.24l-2-2m-2.24 0a3 3 0 0 0 4.24 4.24L12 10" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Tags -->
+<div class="article-footer">
+  <div class="article-tags" data-stagger>
+    <a href="#" class="article-tag">Материалы</a>
+    <a href="#" class="article-tag">Дерево</a>
+    <a href="#" class="article-tag">Камень</a>
+    <a href="#" class="article-tag">Мрамор</a>
+    <a href="#" class="article-tag">Практика</a>
+  </div>
+</div>
+
+<!-- Related articles -->
+<section class="related-articles">
+  <div class="related-articles__inner">
+    <h2 class="t-h3 related-articles__title" data-reveal>Читайте также</h2>
+    <div class="related-grid" data-stagger>
+      <a href="article.html" class="article-card">
+        <div class="article-card__image"><img class="article-card__img" src="images/article-2.jpg" alt="Освещение"></div>
+        <div class="article-card__date">20 марта 2026</div>
+        <h3 class="article-card__title">Свет как инструмент: как правильно спроектировать освещение</h3>
+      </a>
+      <a href="article.html" class="article-card">
+        <div class="article-card__image"><img class="article-card__img" src="images/article-3.jpg" alt="Цвет"></div>
+        <div class="article-card__date">12 марта 2026</div>
+        <h3 class="article-card__title">Нейтральные цвета — это скучно? Разрушаем миф</h3>
+      </a>
+      <a href="article.html" class="article-card">
+        <div class="article-card__image"><img class="article-card__img" src="images/article-4.jpg" alt="Ошибки"></div>
+        <div class="article-card__date">5 марта 2026</div>
+        <h3 class="article-card__title">5 распространённых ошибок при планировке квартиры</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div><div class="footer__logo">FL<br>Bureau</div><p class="footer__tagline">Дизайн-бюро интерьеров<br>и архитектуры</p></div>
+    <div>
+      <div class="footer__nav-title">Разделы</div>
+      <ul class="footer__nav-list">
+        <li><a href="portfolio.html">Портфолио</a></li>
+        <li><a href="about.html">О бюро</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="journal.html">Журнал</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__nav-title">Контакты</div>
+      <div class="footer__contact">
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a href="mailto:hello@fl-bureau.ru">hello@fl-bureau.ru</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__copy">© 2016–<span data-year></span> FL Bureau.</span>
+    <div class="footer__socials">
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penthouse на Патриарших — FL Bureau</title>
+  <meta name="description" content="Проект дизайна интерьера пентхауса в Москве. Площадь 320 м², срок реализации 14 месяцев.">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .project-hero {
+      position: relative;
+      height: 90svh; min-height: 500px;
+      overflow: hidden;
+    }
+    .project-hero__img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .project-hero__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(28,26,24,0.7) 100%);
+    }
+    .project-hero__content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: var(--gutter) var(--gutter) 60px;
+      color: var(--c-white);
+      max-width: var(--grid);
+      margin: 0 auto;
+    }
+    .project-hero__title {
+      color: var(--c-white);
+      margin-bottom: 16px;
+    }
+    .project-hero__meta {
+      display: flex; gap: 32px; flex-wrap: wrap;
+    }
+    .project-hero__meta-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+    .project-hero__meta-item strong { color: var(--c-white); }
+
+    .project-body { padding: clamp(40px, 6vw, 80px) var(--gutter); }
+    .project-body__container { max-width: var(--grid); margin: 0 auto; }
+
+    .project-header-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(28,26,24,0.1);
+      margin-bottom: 60px;
+    }
+    .project-intro {
+      font-family: var(--f-serif);
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--c-ink);
+    }
+    .project-tags {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .tag {
+      padding: 6px 14px;
+      border: 1px solid rgba(28,26,24,0.15);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-ink-mid);
+    }
+
+    /* Params table */
+    .params-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid rgba(28,26,24,0.1);
+      margin-bottom: 60px;
+    }
+    .param-cell {
+      padding: 28px 24px;
+      border-right: 1px solid rgba(28,26,24,0.1);
+      border-bottom: 1px solid rgba(28,26,24,0.1);
+    }
+    .param-cell:nth-child(3n) { border-right: none; }
+    .param-cell:nth-last-child(-n+3) { border-bottom: none; }
+    .param-cell__label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: 8px;
+    }
+    .param-cell__value {
+      font-family: var(--f-serif);
+      font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+      font-weight: 300;
+      color: var(--c-ink);
+    }
+
+    /* Description */
+    .project-desc { margin-bottom: 60px; }
+    .project-desc__short {
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      color: var(--c-ink-mid);
+      line-height: 1.75;
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+    .collapse-trigger {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      cursor: pointer;
+      background: none; border: none;
+      padding: 0;
+    }
+    .collapse-trigger .collapse-icon {
+      width: 24px; height: 24px;
+      border: 1px solid var(--c-accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+    .collapse-content {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.8s var(--ease-out-expo);
+    }
+    .collapse-content[data-open="true"] { max-height: 2000px; }
+    .collapse-body {
+      padding-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .collapse-block__title {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--c-ink-light);
+      margin-bottom: 10px;
+    }
+    .collapse-block p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--c-ink-mid);
+    }
+
+    /* Gallery */
+    .project-gallery { margin-bottom: 80px; }
+    .gallery-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--c-ink-mid);
+      margin-bottom: 24px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px;
+    }
+    .gallery-grid__item {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .gallery-grid__item:first-child {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+    .gallery-grid__img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+    .gallery-grid__item:hover .gallery-grid__img { transform: scale(1.05); }
+    .gallery-grid__item::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(28,26,24,0);
+      transition: background 0.3s;
+    }
+    .gallery-grid__item:hover::after { background: rgba(28,26,24,0.1); }
+
+    /* Navigation */
+    .project-nav {
+      border-top: 1px solid rgba(28,26,24,0.1);
+      padding-top: 40px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .project-nav__link {
+      display: flex; align-items: center; gap: 16px;
+    }
+    .project-nav__link--next { flex-direction: row-reverse; }
+    .project-nav__arrow {
+      width: 48px; height: 48px;
+      border: 1px solid rgba(28,26,24,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+    }
+    .project-nav__link:hover .project-nav__arrow {
+      background: var(--c-ink);
+      border-color: var(--c-ink);
+      color: var(--c-white);
+    }
+    .project-nav__label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c-ink-light);
+      margin-bottom: 4px;
+    }
+    .project-nav__title {
+      font-family: var(--f-serif);
+      font-size: 1.2rem;
+      font-weight: 300;
+    }
+
+    @media (max-width: 1024px) {
+      .params-grid { grid-template-columns: repeat(2, 1fr); }
+      .params-grid .param-cell:nth-child(2n) { border-right: none; }
+      .params-grid .param-cell:nth-child(3n) { border-right: 1px solid rgba(28,26,24,0.1); }
+    }
+    @media (max-width: 768px) {
+      .project-header-section { grid-template-columns: 1fr; gap: 40px; }
+      .collapse-body { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid__item:first-child { grid-column: span 2; }
+      .params-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid__item:first-child { grid-column: span 1; aspect-ratio: 4/3; }
+      .params-grid { grid-template-columns: 1fr; }
+      .param-cell { border-right: none; }
+      .param-cell:nth-last-child(-n+3) { border-bottom: 1px solid rgba(28,26,24,0.1); }
+      .param-cell:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo" aria-hidden="true">
+    <span>F</span><span>L</span><span> </span><span>B</span><span>u</span><span>r</span><span>e</span><span>a</span><span>u</span>
+  </div>
+</div>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<header class="header dark" id="header">
+  <a href="index.html" class="header__logo">FL Bureau</a>
+  <div class="header__right">
+    <div class="header__socials">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 5L2 12.5l7 1M21 5l-5 15-7-6.5M21 5L9 13.5m0 0V19l3.5-3"/></svg></a>
+    </div>
+    <button class="header__burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="nav-overlay">
+  <div class="nav-overlay__inner">
+    <ul class="nav-overlay__list">
+      <li><a href="portfolio.html">Портфолио</a></li>
+      <li><a href="about.html">О бюро</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="journal.html">Журнал</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+    <div class="nav-overlay__socials"><a href="#">Instagram</a><a href="#">Telegram</a><a href="#">Pinterest</a></div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="project-hero">
+  <img class="project-hero__img" src="images/project-1.jpg" alt="Penthouse на Патриарших">
+  <div class="project-hero__overlay"></div>
+  <div class="project-hero__content">
+    <h1 class="t-h2 project-hero__title line-reveal"><span class="line-reveal__inner">Penthouse на Патриарших</span></h1>
+    <div class="project-hero__meta">
+      <div class="project-hero__meta-item"><strong>320</strong> м²</div>
+      <div class="project-hero__meta-item">📍 <strong>Москва</strong></div>
+      <div class="project-hero__meta-item">2023</div>
+    </div>
+  </div>
+</div>
+
+<!-- Breadcrumbs -->
+<nav class="breadcrumbs">
+  <a href="index.html">Главная</a>
+  <span class="sep">›</span>
+  <a href="portfolio.html">Портфолио</a>
+  <span class="sep">›</span>
+  <span>Penthouse на Патриарших</span>
+</nav>
+
+<div class="project-body">
+  <div class="project-body__container">
+
+    <!-- Intro + Tags -->
+    <div class="project-header-section">
+      <div>
+        <p class="project-intro" data-reveal>
+          Пространство, где минимализм встречается с теплотой. 
+          Две объединённые квартиры превратились в цельный мир 
+          со своим характером и ритмом.
+        </p>
+        <div class="project-tags" data-stagger>
+          <span class="tag">Жилой</span>
+          <span class="tag">Пентхаус</span>
+          <span class="tag">Минимализм</span>
+          <span class="tag">Москва</span>
+        </div>
+      </div>
+      <div data-reveal="right">
+        <a href="contacts.html" class="btn btn--primary" style="width:100%; justify-content:center; margin-bottom:16px;">
+          <span>Обсудить похожий проект</span>
+        </a>
+        <a href="portfolio.html" class="btn btn--outline" style="width:100%; justify-content:center;">
+          <span>Все проекты</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Params -->
+    <div class="params-grid" data-reveal>
+      <div class="param-cell">
+        <div class="param-cell__label">Локация</div>
+        <div class="param-cell__value">Москва, Патриаршие пруды</div>
+      </div>
+      <div class="param-cell">
+        <div class="param-cell__label">Площадь</div>
+        <div class="param-cell__value">320 м²</div>
+      </div>
+      <div class="param-cell">
+        <div class="param-cell__label">Срок разработки</div>
+        <div class="param-cell__value">14 месяцев</div>
+      </div>
+      <div class="param-cell">
+        <div class="param-cell__label">Бюджет реализации</div>
+        <div class="param-cell__value">от 45 млн ₽</div>
+      </div>
+      <div class="param-cell">
+        <div class="param-cell__label">Стоимость проекта</div>
+        <div class="param-cell__value">по запросу</div>
+      </div>
+      <div class="param-cell">
+        <div class="param-cell__label">Команда</div>
+        <div class="param-cell__value">Анна Светлова, Михаил Орлов</div>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="project-desc" data-reveal>
+      <p class="project-desc__short">
+        Клиент — молодая пара, ценящая простоту и натуральность. 
+        Две смежные квартиры на верхнем этаже элитного комплекса 
+        были объединены в единое жилое пространство с открытой 
+        гостиной, двумя спальнями и кабинетом с панорамным видом 
+        на Москву.
+      </p>
+
+      <button class="collapse-trigger" data-collapse-trigger="project-details">
+        <span>Подробное описание</span>
+        <span class="collapse-icon">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.2"/></svg>
+        </span>
+      </button>
+
+      <div class="collapse-content" id="project-details" data-open="false">
+        <div class="collapse-body">
+          <div class="collapse-block">
+            <div class="collapse-block__title">Вводные данные</div>
+            <p>Объединение двух квартир общей площадью 320 м² на верхнем этаже жилого комплекса бизнес-класса. Возраст клиентов — 32 и 28 лет, без детей на момент проектирования.</p>
+          </div>
+          <div class="collapse-block">
+            <div class="collapse-block__title">Запрос клиента</div>
+            <p>«Хотим чувствовать, что живём в дорогом отеле, но с домашним уютом. Никаких лишних деталей — только то, что нужно для жизни.»</p>
+          </div>
+          <div class="collapse-block">
+            <div class="collapse-block__title">Конструктивные особенности</div>
+            <p>Снос несущих перегородок с установкой металлических балок, создание двухуровневого освещения в гостиной, вынос сантехники.</p>
+          </div>
+          <div class="collapse-block">
+            <div class="collapse-block__title">Решения для реализации</div>
+            <p>Базовая палитра из натурального камня, белёного дуба и текстурной штукатурки. Мебель — авторские предметы и европейские марки (Minotti, B&B Italia).</p>
+          </div>
+          <div class="collapse-block">
+            <div class="collapse-block__title">Авторские детали</div>
+            <p>Металлические вставки ручной работы в системе хранения, стеклянная перегородка ванной комнаты с гравировкой, кастомная кухонная система.</p>
+          </div>
+          <div class="collapse-block">
+            <div class="collapse-block__title">Сложности проекта</div>
+            <p>Объединение разных уровней чистового пола, согласование перепланировки в Москомархитектуре, сжатые сроки при высоком уровне детализации.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery -->
+    <div class="project-gallery" data-reveal>
+      <div class="gallery-title">Галерея проекта</div>
+      <div class="gallery-grid">
+        <div class="gallery-grid__item" data-gallery="project" data-gallery-src="images/project-1.jpg">
+          <img class="gallery-grid__img" src="images/project-1.jpg" alt="Гостиная">
+        </div>
+        <div class="gallery-grid__item" data-gallery="project" data-gallery-src="images/project-2.jpg">
+          <img class="gallery-grid__img" src="images/project-2.jpg" alt="Кухня">
+        </div>
+        <div class="gallery-grid__item" data-gallery="project" data-gallery-src="images/project-3.jpg">
+          <img class="gallery-grid__img" src="images/project-3.jpg" alt="Спальня">
+        </div>
+        <div class="gallery-grid__item" data-gallery="project" data-gallery-src="images/project-4.jpg">
+          <img class="gallery-grid__img" src="images/project-4.jpg" alt="Ванная">
+        </div>
+        <div class="gallery-grid__item" data-gallery="project" data-gallery-src="images/project-5.jpg">
+          <img class="gallery-grid__img" src="images/project-5.jpg" alt="Кабинет">
+        </div>
+        <div class="gallery-grid__item" data-gallery="project" data-gallery-src="images/project-6.jpg">
+          <img class="gallery-grid__img" src="images/project-6.jpg" alt="Детали">
+        </div>
+      </div>
+    </div>
+
+    <!-- Project navigation -->
+    <div class="project-nav">
+      <a href="project.html" class="project-nav__link">
+        <div class="project-nav__arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4L6 8l4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+        </div>
+        <div>
+          <div class="project-nav__label">Предыдущий</div>
+          <div class="project-nav__title">Частный дом в Барвихе</div>
+        </div>
+      </a>
+      <a href="project.html" class="project-nav__link project-nav__link--next">
+        <div class="project-nav__arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+        </div>
+        <div style="text-align:right;">
+          <div class="project-nav__label">Следующий</div>
+          <div class="project-nav__title">Апартаменты в ЖК Nord</div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <div class="footer__logo">FL<br>Bureau</div>
+      <p class="footer__tagline">Дизайн-бюро интерьеров<br>и архитектуры</p>
+    </div>
+    <div>
+      <div class="footer__nav-title">Разделы</div>
+      <ul class="footer__nav-list">
+        <li><a href="portfolio.html">Портфолио</a></li>
+        <li><a href="about.html">О бюро</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="journal.html">Журнал</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__nav-title">Контакты</div>
+      <div class="footer__contact">
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a href="mailto:hello@fl-bureau.ru">hello@fl-bureau.ru</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__copy">© 2016–<span data-year></span> FL Bureau.</span>
+    <div class="footer__socials">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox">
+  <button class="lightbox__close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <img class="lightbox__img" src="" alt="">
+  <button class="lightbox__prev"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <button class="lightbox__next"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <div class="lightbox__counter"></div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
